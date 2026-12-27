@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faiq Shahid | Full Stack Developer</title>
+<meta name="description" content="Faiq Shahid builds database-driven web applications with PHP, MySQL, JavaScript and Bootstrap.">
+<meta property="og:title" content="Faiq Shahid | Full Stack Developer">
+<meta property="og:description" content="Salon management, vaccination management and music streaming web apps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f7cff'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif'>FS</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060918;--fg:#eef1ff;--mut:#9aa3c7;--card:#ffffff0a;--line:#ffffff1c;--blue:#4f7cff;--vio:#8b5cf6;--cyan:#38d6e8}
+:root.light{--bg:#f3f5ff;--fg:#0d1230;--mut:#4b547a;--card:#ffffffb3;--line:#0d123020}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(60rem 40rem at 85% -5%,#8b5cf633,transparent),radial-gradient(45rem 35rem at -10% 25%,#4f7cff2b,transparent) var(--bg);color:var(--fg);font:400 1rem/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:1.5rem}
+a{color:inherit}p{max-width:65ch}
+.w{width:min(1100px,92%);margin:auto}section{padding:5rem 0}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:1.2rem;align-items:center;padding:.7rem 0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mut);font-size:.9rem}nav a:hover{color:var(--fg)}nav b{margin-right:auto;font-family:Sora}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--vio),var(--cyan));z-index:9}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:.65rem 1.15rem;border-radius:10px;font:600 .92rem Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.pri{background:linear-gradient(120deg,var(--blue),var(--vio));border:0;color:#fff}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;min-height:85vh}
+.role{color:var(--cyan);font:600 1.25rem Sora;margin:.6rem 0 1rem}
+.lead{color:var(--mut);font-size:1.1rem}
+.scene{height:380px;perspective:900px;display:grid;place-items:center}
+.stack{width:220px;height:220px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,58deg)) rotateZ(var(--rz,-42deg));transition:transform .25s}
+.layer{position:absolute;inset:0;border-radius:22px;border:1px solid #ffffff55;backdrop-filter:blur(4px);display:flex;align-items:flex-end;padding:1rem;font:600 .95rem ui-monospace,monospace;color:#fff;animation:float 6s ease-in-out infinite}
+.layer:nth-child(1){background:#1b2a6bcc;--z:-70px}
+.layer:nth-child(2){background:#6d3fd9b0;--z:10px;animation-delay:-2s}
+.layer:nth-child(3){background:#2563ebaa;--z:90px;animation-delay:-4s;box-shadow:0 0 50px #38d6e855}
+@keyframes float{0%,100%{transform:translateZ(var(--z))}50%{transform:translateZ(calc(var(--z) + 18px))}}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.muted{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem;font-size:.82rem;transition:.2s}
+.tags li:hover{border-color:var(--cyan);color:var(--cyan)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin-bottom:1.5rem}
+.proj:nth-child(even) .cover{order:2}
+.cover{min-height:270px;border-radius:12px;display:grid;place-content:center;text-align:center;font:700 clamp(1.6rem,3.5vw,2.4rem) Sora;color:#fff;overflow:hidden;transition:transform .35s}
+.proj:hover .cover{transform:scale(1.015)}
+.cover small{font:400 .9rem Manrope;opacity:.85}
+.c0{background:repeating-radial-gradient(circle at 80% 110%,#ffffff14 0 2px,transparent 2px 28px),linear-gradient(135deg,#4c1d95,#a855f7)}
+.c1{background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff12 1px,#0000 1px) 0 0/28px 28px,linear-gradient(135deg,#0c4a6e,#0e8fa8)}
+.c2{background:repeating-linear-gradient(90deg,#ffffff18 0 6px,transparent 6px 20px),linear-gradient(135deg,#111b5c,#4f46e5)}
+dialog{margin:auto;width:min(640px,92%);max-height:85vh;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}dialog ul{padding-left:1.1rem;margin:.6rem 0 1rem}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem;color:var(--fg);font:inherit;margin-top:.7rem}
+#toast{position:fixed;left:50%;bottom:1rem;translate:-50%;background:var(--fg);color:var(--bg);padding:.6rem 1rem;border-radius:10px;display:none;z-index:9;width:max-content;max-width:90%}
+#top{position:fixed;right:1rem;bottom:1rem;display:none;background:var(--bg)}
+@media(max-width:760px){.hero,.proj{grid-template-columns:1fr}.proj:nth-child(even) .cover{order:0}.cover{min-height:180px}.scene{height:320px}.stack{width:180px;height:180px}nav a{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="w"><b>Faiq Shahid</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="btn" id="theme" aria-label="Switch light or dark theme">◐</button></div></nav>
+<main class="w">
+<section class="hero">
+<div>
+<h1>Faiq Shahid</h1>
+<p class="role">Full Stack Developer</p>
+<p class="lead">Building modern digital experiences through clean code, creative design, and innovative technology.</p>
+<p class="muted">I build database-driven web applications in PHP and MySQL, from the public pages to the admin dashboards behind them.</p>
+<div class="row"><a class="btn pri" href="#projects">View my projects</a><button class="btn" id="resume">Download resume</button><a class="btn" href="#contact">Contact me</a><a class="btn" href="https://github.com/faiqbaba" target="_blank" rel="noopener">GitHub</a><a class="btn" id="li" hidden target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="scene" aria-hidden="true"><div class="stack" id="stack"><div class="layer">database: MySQL</div><div class="layer">server: PHP</div><div class="layer">interface: JS</div></div></div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<p>I like software that solves an everyday problem: booking a salon appointment without clashes, tracking a child’s vaccinations, or organising a music library. My projects cover the interface, server logic and database design, with attention to logins, user roles and safe data handling.</p>
+<p class="muted">I keep learning by building complete applications and improving how I structure them.</p>
+</section>
+
+<section id="skills"><h2>Technical skills</h2><div class="cols" id="skillGrid"></div></section>
+
+<section id="projects">
+<h2>Featured applications</h2>
+<div class="row" style="margin:0 0 1.5rem" id="filters"><button class="btn pri" data-f="all">All</button><button class="btn" data-f="solo">Solo builds</button><button class="btn" data-f="team">Team project</button></div>
+<div id="list"></div>
+<p class="muted">Public repositories: <span id="count">5</span>. VELORA and Hospix-HMS have no published code yet, so they aren’t showcased. <a href="https://github.com/faiqbaba?tab=repositories" target="_blank" rel="noopener">See all repositories</a> or <a href="https://github.com/faiqbaba" target="_blank" rel="noopener">view contribution activity</a>.</p>
+</section>
+
+<section id="journey">
+<h2>Learning journey</h2>
+<div class="cols">
+<div class="glass"><h3>Independent projects</h3><p class="muted">Blush &amp; Bloom and VYBEON: salon operations and music streaming, built with PHP and MySQL.</p></div>
+<div class="glass"><h3>Aptech eProject</h3><p class="muted">VaxCare, a vaccination management system built in a group of five at Aptech Learning, North Karachi Center.</p></div>
+<div class="glass" id="edu" hidden><h3>Education</h3><p class="muted"></p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Let’s build something useful</h2>
+<p class="muted">Open to internships, junior developer roles and freelance work.</p>
+<p style="margin-top:.8rem">Email: <a href="mailto:shahid1234512344@gmail.com">shahid1234512344@gmail.com</a><br>Phone: <a href="tel:+923408335516">0340 8335516</a></p>
+<form class="glass" id="form" style="max-width:560px;margin-top:1.2rem">
+<input name="n" placeholder="Your name" aria-label="Your name" required>
+<textarea name="m" rows="5" placeholder="What would you like to build?" aria-label="Message" required></textarea>
+<div class="row"><button class="btn pri">Open email draft</button><a class="btn" href="https://github.com/faiqbaba" target="_blank" rel="noopener">GitHub profile</a></div>
+</form>
+</section>
+</main>
+<footer class="w muted" style="padding:2rem 0 4rem">© <span id="yr"></span> Faiq Shahid</footer>
+<a class="btn" id="top" href="#">Back to top</a>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== EDIT THESE. Empty values stay hidden or show a notice. =====
+const CONFIG = {
+  email: "shahid1234512344@gmail.com",
+  phone: "03408335516",
+  linkedin: "",   // full profile URL
+  resume: "",     // e.g. "Faiq-Shahid-Resume.pdf" placed beside index.html
+  education: ""   // e.g. "Course name, institute, years"
+};
+// Add live: "https://..." or shot: "images/name.png" to any project when you have one.
+const PROJECTS = [
+ {name:"Blush & Bloom", repo:"blush_bloom", type:"solo", sub:"Salon management system",
+  text:"A public salon website with online booking, plus a staff back office for appointments, stock, payments and reports.",
+  problem:"Salons juggle bookings, staff shifts, stock and money in separate places. This puts them in one system.",
+  interesting:"Booking offers only free slots and uses a transaction with conflict and shift checks to prevent double-booking.",
+  role:"Developer. Only author in the commit history.",
+  tech:["PHP 8","MySQL","PDO","Bootstrap 5","JavaScript","Chart.js","PHPMailer"],
+  features:["Admin, receptionist, stylist and customer roles","Online booking, rescheduling and advance-payment verification","Inventory, suppliers and purchase orders","Invoices, receipts, commissions and CSV reports","CSRF tokens, bcrypt passwords and login throttling"]},
+ {name:"VaxCare", repo:"vaccination-management", type:"team", sub:"Vaccination management system",
+  text:"Three portals that connect parents, hospitals and administrators around children’s vaccination appointments.",
+  problem:"Replaces manual vaccination records and appointment tracking.",
+  interesting:"Separate admin, parent and hospital workflows, including hospital approval, vaccine stock and expiry alerts.",
+  role:"Member of a five-person Aptech eProject team.",
+  tech:["PHP","MySQL","MySQLi","Bootstrap 5","jQuery","Chart.js"],
+  features:["Parents manage children and book appointments","Downloadable vaccination certificates","Hospital inventory, low-stock and expiry alerts","Daily and monthly reports","Admin approvals and activity logs"]},
+ {name:"VYBEON", repo:"VYBEON_Songs_System", type:"solo", sub:"Music streaming website",
+  text:"A music site with accounts, artists, playlists and reviews, managed from an admin dashboard.",
+  problem:"Gives listeners one place to explore songs and organise playlists.",
+  interesting:"Relational playlist and song model, with admin uploads for audio and cover art.",
+  role:"Developer. Only author in the commit history.",
+  tech:["PHP","MySQL","JavaScript","HTML5","CSS3"],
+  features:["User signup and login","Explore, artist and playlist pages","Listener reviews","Admin dashboard for songs, artists and playlists","Prepared statements and CSRF protection"]}
+];
+const SKILLS = {"Frontend":["HTML5","CSS3","JavaScript","Bootstrap 5","jQuery","Chart.js"],"Backend":["PHP","PHPMailer","Authentication","Role-based access"],"Database":["MySQL","PDO","MySQLi","Relational schema design"],"Tools":["Git","GitHub","XAMPP"]};
+
+const $ = s => document.querySelector(s);
+const tags = a => `<ul class="tags">${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+const gh = p => `https://github.com/faiqbaba/${p.repo}`;
+const links = p => `<a class="btn" href="${gh(p)}" target="_blank" rel="noopener">View code</a>${p.live?`<a class="btn pri" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:""}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",4000)}
+
+$("#skillGrid").innerHTML = Object.entries(SKILLS).map(([k,v])=>`<div class="glass"><h3>${k}</h3>${tags(v)}</div>`).join("");
+$("#list").innerHTML = PROJECTS.map((p,i)=>`<article class="glass proj" data-type="${p.type}">
+ ${p.shot?`<img class="cover" src="${p.shot}" alt="${p.name} screenshot" loading="lazy" style="width:100%;object-fit:cover">`:`<div class="cover c${i%3}" aria-hidden="true">${p.name}<br><small>${p.sub}</small></div>`}
+ <div><h3>${p.name}</h3><p class="muted">${p.text}</p>${tags(p.tech)}<p><b>Highlight:</b> ${p.interesting}</p>
+ <div class="row"><button class="btn pri" data-i="${i}">Project details</button>${links(p)}</div></div></article>`).join("");
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-i]"), f=e.target.closest("[data-f]");
+  if(b){const p=PROJECTS[b.dataset.i];$("#dlg").innerHTML=`<h3>${p.name}: ${p.sub}</h3><p><b>Problem:</b> ${p.problem}</p><p><b>My role:</b> ${p.role}</p><ul>${p.features.map(x=>`<li>${x}</li>`).join("")}</ul>${tags(p.tech)}<div class="row">${links(p)}<form method="dialog"><button class="btn">Close</button></form></div>`;$("#dlg").showModal()}
+  if(f){document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("pri",x===f));document.querySelectorAll(".proj").forEach(a=>a.hidden=f.dataset.f!=="all"&&a.dataset.type!==f.dataset.f)}
+});
+document.head.insertAdjacentHTML("beforeend","<style>.proj[hidden]{display:none}</style>");
+
+if(CONFIG.linkedin){$("#li").href=CONFIG.linkedin;$("#li").hidden=false}
+if(CONFIG.education){$("#edu").hidden=false;$("#edu p").textContent=CONFIG.education}
+$("#resume").onclick=()=>{if(!CONFIG.resume)return toast("Resume not added yet.");const a=document.createElement("a");a.href=CONFIG.resume;a.download="";a.click()};
+$("#form").onsubmit=e=>{e.preventDefault();if(!CONFIG.email)return toast("Email not set up yet. Please reach out on GitHub.");const d=new FormData(e.target);location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio enquiry from "+d.get("n"))}&body=${encodeURIComponent(d.get("m"))}`};
+
+const root=document.documentElement;
+try{if(localStorage.theme==="light")root.classList.add("light")}catch{}
+$("#theme").onclick=()=>{const l=root.classList.toggle("light");try{localStorage.theme=l?"light":"dark"}catch{}};
+addEventListener("scroll",()=>{const m=root.scrollHeight-innerHeight;$("#bar").style.width=(m?scrollY/m*100:0)+"%";$("#top").style.display=scrollY>600?"block":"none"},{passive:true});
+if(matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches)addEventListener("pointermove",e=>{const s=$("#stack").style;s.setProperty("--rz",-42+(e.clientX/innerWidth-.5)*30+"deg");s.setProperty("--rx",58+(e.clientY/innerHeight-.5)*16+"deg")},{passive:true});
+$("#yr").textContent=new Date().getFullYear();
+fetch("https://api.github.com/users/faiqbaba").then(r=>r.ok?r.json():null).then(d=>{if(d)$("#count").textContent=d.public_repos}).catch(()=>{});
+</script>
+</body>
+</html>
